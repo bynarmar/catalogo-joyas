@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA Joyería — Catálogo Exclusivo</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            ivory: '#F3EDE3',
+            gold: {
+              DEFAULT: '#B89552',
+              light: '#D4B77A',
+              dark: '#967638',
+            },
+            obsidian: '#1C1B19',
+            charcoal: '#2E2C28',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Smooth scrolling and subtle custom scrollbar */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FAF7F2;
+      color: #1C1B19;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in-up {
+      animation: fadeInUp 0.45s ease-out forwards;
+    }
+    .toast-enter {
+      animation: fadeInUp 0.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-gold/20 selection:text-obsidian">
+
+  <!-- Barra superior de anuncio -->
+  <div class="bg-obsidian text-cream text-xs tracking-widest uppercase py-2.5 px-4 text-center font-light">
+    Envíos a todo el país · Atención personalizada por WhatsApp
+  </div>
+
+  <!-- Encabezado principal sticky -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex items-center justify-between gap-4">
+        <!-- Marca -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold font-serif text-lg group-hover:bg-gold group-hover:text-cream transition-colors">
+            A
+          </div>
+          <div>
+            <h1 class="font-serif text-xl sm:text-2xl font-semibold tracking-wider text-obsidian leading-none">
+              AURA
+            </h1>
+            <p class="text-[10px] sm:text-xs tracking-[0.25em] uppercase text-gold-dark mt-0.5">
+              Joyería Fina
+            </p>
+          </div>
+        </a>
+
+        <!-- Buscador en desktop -->
+        <div class="hidden md:flex flex-1 max-w-md mx-8 relative">
+          <svg class="w-4 h-4 text-charcoal/50 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input
+            id="searchInputDesktop"
+            type="text"
+            placeholder="Buscar anillos, collares, plata 925..."
+            class="w-full pl-10 pr-4 py-2 rounded-full bg-ivory/80 border border-gold/25 text-sm text-obsidian placeholder:text-charcoal/50 focus:outline-none focus:border-gold focus:bg-white transition-all"
+          />
+        </div>
+
+        <!-- Acciones -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a
+            id="headerWhatsappBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-gold/40 text-xs font-medium text-charcoal hover:border-gold hover:text-gold-dark transition-colors"
+          >
+            <!-- Icono WhatsApp -->
+            <svg class="w-4 h-4 text-emerald-700" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+            </svg>
+            <span>Consultar</span>
+          </a>
+
+          <!-- Botón Carrito -->
+          <button
+            id="openCartBtn"
+            type="button"
+            class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-obsidian text-cream text-xs sm:text-sm font-medium hover:bg-charcoal transition-colors shadow-sm"
+            aria-label="Abrir carrito"
+          >
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gold-light" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline">Carrito</span>
+            <span
+              id="cartBadge"
+              class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-gold text-obsidian text-[11px] font-semibold"
+            >
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Buscador en móvil -->
+      <div class="mt-3 md:hidden relative">
+        <svg class="w-4 h-4 text-charcoal/50 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input
+          id="searchInputMobile"
+          type="text"
+          placeholder="Buscar joyas por nombre o material..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-full bg-ivory/90 border border-gold/25 text-sm text-obsidian placeholder:text-charcoal/50 focus:outline-none focus:border-gold focus:bg-white transition-all"
+        />
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero elegante -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-ivory via-cream to-cream border-b border-gold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-center">
+      <p class="text-xs tracking-[0.3em] uppercase text-gold-dark mb-3 font-medium">
+        Colección Atemporal
+      </p>
+      <h2 class="font-serif text-3xl sm:text-5xl font-medium text-obsidian max-w-2xl mx-auto leading-tight">
+        Piezas diseñadas para iluminar cada momento
+      </h2>
+      <p class="mt-4 text-sm sm:text-base text-charcoal/75 max-w-xl mx-auto font-light leading-relaxed">
+        Descubre anillos, collares, aros y pulseras seleccionados con acabados delicados. Haz tu pedido de forma rápida y directa por WhatsApp.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contenido principal: Filtros + Cuadrícula de productos -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <!-- Barra de filtros por categoría -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+      <div
+        id="categoryFilters"
+        class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
+        role="tablist"
+        aria-label="Filtrar por categoría"
+      >
+        <!-- Botones generados dinámicamente -->
+      </div>
+      <p id="resultsCount" class="text-xs text-charcoal/65 tracking-wide shrink-0">
+        Mostrando 10 piezas
+      </p>
+    </div>
+
+    <!-- Cuadrícula de productos -->
+    <div
+      id="productsGrid"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+    >
+      <!-- Tarjetas generadas dinámicamente -->
+    </div>
+
+    <!-- Estado vacío cuando no hay coincidencias -->
+    <div id="emptyState" class="hidden text-center py-16">
+      <div class="w-14 h-14 mx-auto rounded-full bg-ivory border border-gold/30 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6 text-gold-dark" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+        </svg>
+      </div>
+      <h3 class="font-serif text-xl text-obsidian mb-1">No encontramos joyas con esa búsqueda</h3>
+      <p class="text-sm text-charcoal/70 mb-5">Prueba con otro término o explora todas las categorías.</p>
+      <button
+        id="resetFiltersBtn"
+        type="button"
+        class="px-5 py-2.5 rounded-full bg-obsidian text-cream text-xs uppercase tracking-wider hover:bg-charcoal transition-colors"
+      >
+        Ver todo el catálogo
+      </button>
+    </div>
+  </main>
+
+  <!-- Pie de página minimalista -->
+  <footer class="bg-obsidian text-cream/90 border-t border-gold/30 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+        <div>
+          <h3 class="font-serif text-xl tracking-wider text-cream">AURA</h3>
+          <p class="text-[11px] tracking-[0.25em] uppercase text-gold-light mt-0.5 mb-3">
+            Joyería Fina
+          </p>
+          <p class="text-cream/70 font-light leading-relaxed max-w-xs">
+            Catálogo de demostración con precios de prueba en Guaraníes. Próximamente actualizado con las piezas reales.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.2em] text-gold-light mb-3 font-medium">
+            Horarios de Atención
+          </h4>
+          <ul class="space-y-1.5 text-cream/75 font-light">
+            <li>Lunes a Viernes: 09:00 a 18:30 hs</li>
+            <li>Sábados: 09:00 a 13:00 hs</li>
+            <li>Domingos y Feriados: Cerrado</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.2em] text-gold-light mb-3 font-medium">
+            Contacto
+          </h4>
+          <ul class="space-y-1.5 text-cream/75 font-light">
+            <li>WhatsApp: <a id="footerWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="underline decoration-gold/60 hover:text-gold-light transition-colors">+595 981 000 000</a></li>
+            <li>Instagram: @aurajoyeria.py</li>
+            <li>Encarnación, Paraguay</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-cream/10 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-cream/50 font-light">
+        <p>© 2026 AURA Joyería. Todos los derechos reservados.</p>
+        <p>Precios expresados en Guaraníes (Gs.)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de vista rápida -->
+  <div
+    id="quickViewModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-obsidian/70 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="relative w-full max-w-3xl bg-cream rounded-2xl overflow-hidden shadow-2xl border border-gold/25 animate-fade-in-up max-h-[92vh] overflow-y-auto">
+      <!-- Botón cerrar -->
+      <button
+        id="closeModalBtn"
+        type="button"
+        class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-cream/90 border border-gold/30 flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-cream transition-colors"
+        aria-label="Cerrar vista rápida"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-2">
+        <!-- Imagen -->
+        <div class="bg-ivory aspect-square md:aspect-auto md:min-h-[420px] relative overflow-hidden">
+          <img
+            id="modalImage"
+            src=""
+            alt=""
+            class="w-full h-full object-cover"
+          />
+          <span
+            id="modalBadge"
+            class="hidden absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/85 text-gold-light text-[10px] uppercase tracking-[0.18em] font-medium"
+          ></span>
+        </div>
+
+        <!-- Detalles -->
+        <div class="p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <p id="modalCategory" class="text-[11px] uppercase tracking-[0.25em] text-gold-dark font-medium mb-2"></p>
+            <h3 id="modalTitle" class="font-serif text-2xl sm:text-3xl text-obsidian leading-tight mb-3"></h3>
+            <p id="modalPrice" class="text-xl sm:text-2xl font-medium text-obsidian mb-4"></p>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ivory border border-gold/25 text-xs text-charcoal mb-5">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+              <span id="modalMaterial"></span>
+            </div>
+            <p id="modalDescription" class="text-sm text-charcoal/80 leading-relaxed font-light mb-6"></p>
+          </div>
+
+          <div class="space-y-3 pt-4 border-t border-gold/20">
+            <button
+              id="modalAddToCartBtn"
+              type="button"
+              class="w-full py-3 px-4 rounded-xl bg-obsidian text-cream text-sm font-medium hover:bg-charcoal transition-colors flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4 text-gold-light" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              Agregar al carrito
+            </button>
+
+            <a
+              id="modalWhatsappBtn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full py-3 px-4 rounded-xl bg-emerald-700 text-white text-sm font-medium hover:bg-emerald-800 transition-colors flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+              </svg>
+              Pedir por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel lateral del Carrito -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" class="absolute inset-0 bg-obsidian/60 backdrop-blur-xs"></div>
+
+    <aside
+      class="absolute top-0 right-0 h-full w-full max-w-md bg-cream shadow-2xl border-l border-gold/25 flex flex-col"
+      aria-label="Carrito de compras"
+    >
+      <!-- Encabezado carrito -->
+      <div class="px-6 py-5 border-b border-gold/20 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-2xl text-obsidian leading-none">Tu Selección</h3>
+          <p id="cartSubtitle" class="text-xs text-charcoal/65 mt-1">0 artículos en el carrito</p>
+        </div>
+        <button
+          id="closeCartBtn"
+          type="button"
+          class="w-9 h-9 rounded-full border border-gold/30 flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-cream transition-colors"
+          aria-label="Cerrar carrito"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Lista de items -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+        <!-- Items generados dinámicamente -->
+      </div>
+
+      <!-- Resumen y botón enviar pedido -->
+      <div class="px-6 py-5 bg-ivory/70 border-t border-gold/25 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-charcoal/80">Total estimado</span>
+          <span id="cartTotal" class="font-serif text-2xl font-semibold text-obsidian">Gs. 0</span>
+        </div>
+
+        <button
+          id="checkoutWhatsappBtn"
+          type="button"
+          disabled
+          class="w-full py-3.5 px-4 rounded-xl bg-emerald-700 text-white text-sm font-medium hover:bg-emerald-800 disabled:bg-charcoal/25 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2 shadow-sm"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+          </svg>
+          Enviar pedido por WhatsApp
+        </button>
+
+        <button
+          id="clearCartBtn"
+          type="button"
+          class="hidden w-full text-xs text-charcoal/60 hover:text-obsidian underline underline-offset-4 transition-colors"
+        >
+          Vaciar carrito
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Contenedor de notificaciones (toast) -->
+  <div
+    id="toastContainer"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none flex flex-col gap-2 items-center"
+  ></div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN FÁCIL DE EDITAR
+    // Reemplaza el número de WhatsApp (código de país + número sin + ni espacios)
+    // y actualiza el array PRODUCTS con tus joyas reales.
+    // =========================================================================
+    const WHATSAPP_NUMBER = "595981000000";
+
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "Anillo Solitario Aura",
+        category: "Anillos",
+        price: 285000,
+        material: "Plata 925 · Circón Central",
+        badge: "Destacado",
+        image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80",
+        description: "Clásico anillo solitario con engarce elevado que maximiza el brillo del circón central. Ideal para uso diario o regalo especial."
+      },
+      {
+        id: 2,
+        name: "Collar Gota Dorada",
+        category: "Collares",
+        price: 195000,
+        material: "Baño de Oro 18k",
+        badge: "Nuevo",
+        image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80",
+        description: "Cadena fina de 45 cm con dije minimalista en forma de gota. Aporta un toque sutil y luminoso a cualquier escote."
+      },
+      {
+        id: 3,
+        name: "Aros Argolla Lumière",
+        category: "Aros",
+        price: 145000,
+        material: "Baño de Oro 18k",
+        badge: "Destacado",
+        image: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=800&q=80",
+        description: "Argollas livianas de acabado pulido espejo con cierre seguro. Perfectas para combinar en el día a día."
+      },
+      {
+        id: 4,
+        name: "Pulsera Esencia Fina",
+        category: "Pulseras",
+        price: 175000,
+        material: "Plata 925 · Baño Rodio",
+        badge: "",
+        image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80",
+        description: "Pulsera delicada de eslabones estilizados con extensión ajustable de 3 cm para un calce cómodo y elegante."
+      },
+      {
+        id: 5,
+        name: "Anillo Banda Celestial",
+        category: "Anillos",
+        price: 220000,
+        material: "Baño de Oro 18k",
+        badge: "Nuevo",
+        image: "https://images.unsplash.com/photo-1598560917505-59a3ad559071?auto=format&fit=crop&w=800&q=80",
+        description: "Diseño apilable con sutiles destellos alrededor de la banda. Luce increíble solo o acompañado de otros anillos."
+      },
+      {
+        id: 6,
+        name: "Collar Perla Barroca",
+        category: "Collares",
+        price: 340000,
+        material: "Perla Cultivada · Oro 18k",
+        badge: "Destacado",
+        image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80",
+        description: "Elegante collar con perla natural de brillo nacarado y broche dorado. Una pieza atemporal para ocasiones especiales."
+      },
+      {
+        id: 7,
+        name: "Aros Perla & Destello",
+        category: "Aros",
+        price: 160000,
+        material: "Plata 925 · Perla Natural",
+        badge: "",
+        image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80",
+        description: "Aros colgantes livianos que combinan la pureza de la perla con el brillo sutil de la plata esterlina."
+      },
+      {
+        id: 8,
+        name: "Pulsera Rígida Dorada",
+        category: "Pulseras",
+        price: 265000,
+        material: "Acero Quirúrgico · Oro 18k",
+        badge: "Nuevo",
+        image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=800&q=80",
+        description: "Brazalete abierto de líneas orgánicas y acabado satinado. Resistente al agua y de gran presencia."
+      },
+      {
+        id: 9,
+        name: "Anillo Trilogía Cristal",
+        category: "Anillos",
+        price: 310000,
+        material: "Plata 925 · Circones AAA",
+        badge: "",
+        image: "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=800&q=80",
+        description: "Tres piedras alineadas que simbolizan pasado, presente y futuro, engarzadas en plata 925 de alta pureza."
+      },
+      {
+        id: 10,
+        name: "Collar Doble Minimal",
+        category: "Collares",
+        price: 245000,
+        material: "Baño de Oro 18k",
+        badge: "",
+        image: "https://images.unsplash.com/photo-1535632787350-4e68ef0ac584?auto=format&fit=crop&w=800&q=80",
+        description: "Diseño en dos capas con distintos largos para lograr el efecto layering sin esfuerzo y con cierre único."
+      }
+    ];
+
+    const CATEGORIES = ["Todos", "Anillos", "Collares", "Aros", "Pulseras"];
+
+    // Estado de la aplicación
+    let selectedCategory = "Todos";
+    let searchQuery = "";
+    let cart = [];
+    let activeProductModal = null;
+
+    // Utilidad: formatear moneda en Guaraníes (ej: Gs. 185.000)
+    function formatGuaranies(amount) {
+      return "Gs. " + Number(amount).toLocaleString("es-PY");
+    }
+
+    // Utilidad: armar URL de WhatsApp
+    function buildWhatsappUrl(message) {
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+
+    // Utilidad: mostrar notificación breve sin usar alert()
+    function showToast(text) {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = "toast-enter px-4 py-2.5 rounded-full bg-obsidian text-cream text-xs tracking-wide shadow-lg border border-gold/40 flex items-center gap-2";
+      toast.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-gold-light"></span><span>${text}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.25s ease";
+        setTimeout(() => toast.remove(), 260);
+      }, 2200);
+    }
+
+    // Renderizar botones de categorías
+    function renderCategoryFilters() {
+      const container = document.getElementById("categoryFilters");
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = cat === selectedCategory;
+        return `
+          <button
+            type="button"
+            data-category="${cat}"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all border ${
+              isActive
+                ? "bg-obsidian text-cream border-obsidian shadow-sm"
+                : "bg-cream text-charcoal border-gold/30 hover:border-gold hover:text-gold-dark"
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedCategory = btn.getAttribute("data-category");
+          renderCategoryFilters();
+          renderProducts();
+        });
+      });
+    }
+
+    // Renderizar cuadrícula de productos
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const emptyState = document.getElementById("emptyState");
+      const resultsCount = document.getElementById("resultsCount");
+
+      const query = searchQuery.trim().toLowerCase();
+      const filtered = PRODUCTS.filter((p) => {
+        const matchesCat = selectedCategory === "Todos" || p.category === selectedCategory;
+        const matchesQuery =
+          !query ||
+          p.name.toLowerCase().includes(query) ||
+          p.material.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query) ||
+          p.description.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      resultsCount.textContent =
+        filtered.length === 1
+          ? "Mostrando 1 pieza"
+          : `Mostrando ${filtered.length} piezas`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = filtered.map((product) => {
+        const waMessage = `Hola! Me interesa la joya *${product.name}* (${formatGuaranies(product.price)}). ¿Tienen disponibilidad?`;
+        const waUrl = buildWhatsappUrl(waMessage);
+        const fallbackImg = `https://placehold.co/600x600/F3EDE3/967638?text=${encodeURIComponent(product.name)}`;
+
+        return `
+          <article class="group bg-white rounded-2xl overflow-hidden border border-gold/20 shadow-sm hover:shadow-xl hover:border-gold/50 transition-all duration-300 flex flex-col">
+            <!-- Imagen clickeable para vista rápida -->
+            <div
+              class="relative aspect-square bg-ivory overflow-hidden cursor-pointer"
+              data-quickview="${product.id}"
+            >
+              <img
+                src="${product.image}"
+                alt="${product.name}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='${fallbackImg}';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              ${
+                product.badge
+                  ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-obsidian/85 backdrop-blur-xs text-gold-light text-[10px] uppercase tracking-[0.16em] font-medium">${product.badge}</span>`
+                  : ""
+              }
+              <div class="absolute inset-0 bg-obsidian/0 group-hover:bg-obsidian/15 transition-colors flex items-end justify-center p-3">
+                <span class="opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all px-3.5 py-1.5 rounded-full bg-cream/95 text-obsidian text-xs font-medium shadow">
+                  Vista rápida
+                </span>
+              </div>
+            </div>
+
+            <!-- Información -->
+            <div class="p-4 sm:p-5 flex-1 flex flex-col">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-gold-dark font-medium mb-1">
+                ${product.category}
+              </p>
+              <h3
+                class="font-serif text-lg text-obsidian leading-snug mb-1 cursor-pointer hover:text-gold-dark transition-colors"
+                data-quickview="${product.id}"
+              >
+                ${product.name}
+              </h3>
+              <p class="text-xs text-charcoal/65 font-light mb-2">
+                ${product.material}
+              </p>
+              <p class="text-xs text-charcoal/75 font-light line-clamp-2 mb-4 flex-1">
+                ${product.description}
+              </p>
+
+              <div class="flex items-center justify-between mb-3.5 pt-3 border-t border-gold/15">
+                <span class="text-base sm:text-lg font-semibold text-obsidian">
+                  ${formatGuaranies(product.price)}
+                </span>
+                <button
+                  type="button"
+                  data-addcart="${product.id}"
+                  class="px-3 py-1.5 rounded-full border border-obsidian/20 text-xs font-medium text-obsidian hover:bg-obsidian hover:text-cream transition-colors"
+                >
+                  + Carrito
+                </button>
+              </div>
+
+              <a
+                href="${waUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full py-2.5 px-3 rounded-xl bg-emerald-700 text-white text-xs font-medium hover:bg-emerald-800 transition-colors flex items-center justify-center gap-1.5"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+                </svg>
+                Pedir por WhatsApp
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Eventos de vista rápida
+      grid.querySelectorAll("[data-quickview]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const id = Number(el.getAttribute("data-quickview"));
+          openQuickView(id);
+        });
+      });
+
+      // Eventos de agregar al carrito
+      grid.querySelectorAll("[data-addcart]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.getAttribute("data-addcart"));
+          addToCart(id);
+        });
+      });
+    }
+
+    // Abrir modal de vista rápida
+    function openQuickView(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+      activeProductModal = product;
+
+      const fallbackImg = `https://placehold.co/600x600/F3EDE3/967638?text=${encodeURIComponent(product.name)}`;
+      const imgEl = document.getElementById("modalImage");
+      imgEl.src = product.image;
+      imgEl.alt = product.name;
+      imgEl.onerror = function () {
+        this.onerror = null;
+        this.src = fallbackImg;
+      };
+
+      const badgeEl = document.getElementById("modalBadge");
+      if (product.badge) {
+        badgeEl.textContent = product.badge;
+        badgeEl.classList.remove("hidden");
+      } else {
+        badgeEl.classList.add("hidden");
+      }
+
+      document.getElementById("modalCategory").textContent = product.category;
+      document.getElementById("modalTitle").textContent = product.name;
+      document.getElementById("modalPrice").textContent = formatGuaranies(product.price);
+      document.getElementById("modalMaterial").textContent = product.material;
+      document.getElementById("modalDescription").textContent = product.description;
+
+      const waMsg = `Hola! Me interesa la joya *${product.name}* (${formatGuaranies(product.price)}). ¿Tienen disponibilidad?`;
+      document.getElementById("modalWhatsappBtn").href = buildWhatsappUrl(waMsg);
+
+      const modal = document.getElementById("quickViewModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeQuickView() {
+      const modal = document.getElementById("quickViewModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+      activeProductModal = null;
+    }
+
+    // Lógica del carrito
+    function addToCart(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      renderCart();
+      showToast(`"${product.name}" agregado al carrito`);
+    }
+
+    function updateCartQty(productId, delta) {
+      const item = cart.find((i) => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((i) => i.id !== productId);
+      }
+      renderCart();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter((i) => i.id !== productId);
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      document.getElementById("cartBadge").textContent = totalItems;
+      document.getElementById("cartSubtitle").textContent =
+        totalItems === 1 ? "1 artículo en el carrito" : `${totalItems} artículos en el carrito`;
+      document.getElementById("cartTotal").textContent = formatGuaranies(totalAmount);
+
+      const container = document.getElementById("cartItemsContainer");
+      const checkoutBtn = document.getElementById("checkoutWhatsappBtn");
+      const clearBtn = document.getElementById("clearCartBtn");
+
+      if (cart.length === 0) {
+        checkoutBtn.disabled = true;
+        clearBtn.classList.add("hidden");
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-16 h-16 rounded-full bg-ivory border border-gold/25 flex items-center justify-center mb-4">
+              <svg class="w-7 h-7 text-gold-dark" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <p class="font-serif text-lg text-obsidian mb-1">Tu carrito está vacío</p>
+            <p class="text-xs text-charcoal/65 max-w-xs">
+              Agrega tus joyas favoritas para armar tu pedido y enviarlo junto por WhatsApp.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+      clearBtn.classList.remove("hidden");
+
+      container.innerHTML = cart.map((item) => {
+        const fallbackImg = `https://placehold.co/200x200/F3EDE3/967638?text=${encodeURIComponent(item.name)}`;
+        return `
+          <div class="flex gap-3.5 bg-white p-3 rounded-xl border border-gold/20">
+            <img
+              src="${item.image}"
+              alt="${item.name}"
+              onerror="this.onerror=null;this.src='${fallbackImg}';"
+              class="w-20 h-20 rounded-lg object-cover bg-ivory shrink-0"
+            />
+            <div class="flex-1 min-w-0 flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h4 class="font-serif text-sm text-obsidian truncate">${item.name}</h4>
+                  <p class="text-[11px] text-charcoal/60 truncate">${item.material}</p>
+                </div>
+                <button
+                  type="button"
+                  data-remove="${item.id}"
+                  class="text-charcoal/40 hover:text-obsidian transition-colors"
+                  aria-label="Eliminar ${item.name}"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between mt-2">
+                <div class="inline-flex items-center border border-gold/30 rounded-full overflow-hidden">
+                  <button
+                    type="button"
+                    data-qty="${item.id}"
+                    data-delta="-1"
+                    class="w-7 h-7 flex items-center justify-center text-sm hover:bg-ivory transition-colors"
+                    aria-label="Disminuir cantidad"
+                  >
+                    −
+                  </button>
+                  <span class="w-7 text-center text-xs font-medium">${item.qty}</span>
+                  <button
+                    type="button"
+                    data-qty="${item.id}"
+                    data-delta="1"
+                    class="w-7 h-7 flex items-center justify-center text-sm hover:bg-ivory transition-colors"
+                    aria-label="Aumentar cantidad"
+                  >
+                    +
+                  </button>
+                </div>
+                <span class="text-xs sm:text-sm font-semibold text-obsidian">
+                  ${formatGuaranies(item.price * item.qty)}
+                </span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-qty]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.getAttribute("data-qty"));
+          const delta = Number(btn.getAttribute("data-delta"));
+          updateCartQty(id, delta);
+        });
+      });
+
+      container.querySelectorAll("[data-remove]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.getAttribute("data-remove"));
+          removeFromCart(id);
+        });
+      });
+    }
+
+    function openCart() {
+      document.getElementById("cartOverlay").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCart() {
+      document.getElementById("cartOverlay").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    // Enviar pedido completo por WhatsApp
+    function checkoutCartWhatsapp() {
+      if (cart.length === 0) return;
+      const lines = cart.map(
+        (item) => `• ${item.qty}x ${item.name} — ${formatGuaranies(item.price * item.qty)}`
+      );
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const message =
+        `Hola! Quiero realizar el siguiente pedido de *AURA Joyería*:\n\n` +
+        lines.join("\n") +
+        `\n\n*Total estimado: ${formatGuaranies(total)}*\n\n¿Me confirman disponibilidad y opciones de entrega?`;
+
+      window.open(buildWhatsappUrl(message), "_blank", "noopener,noreferrer");
+    }
+
+    // Sincronizar buscadores (desktop y móvil)
+    function handleSearchInput(value) {
+      searchQuery = value;
+      const d = document.getElementById("searchInputDesktop");
+      const m = document.getElementById("searchInputMobile");
+      if (d && d.value !== value) d.value = value;
+      if (m && m.value !== value) m.value = value;
+      renderProducts();
+    }
+
+    // Inicialización al cargar la página
+    document.addEventListener("DOMContentLoaded", () => {
+      // Configurar enlaces generales de WhatsApp
+      const generalWaUrl = buildWhatsappUrl("Hola! Quisiera hacer una consulta sobre el catálogo de AURA Joyería.");
+      document.getElementById("headerWhatsappBtn").href = generalWaUrl;
+      document.getElementById("footerWhatsappLink").href = generalWaUrl;
+
+      // Render inicial
+      renderCategoryFilters();
+      renderProducts();
+      renderCart();
+
+      // Eventos de búsqueda
+      document.getElementById("searchInputDesktop").addEventListener("input", (e) => handleSearchInput(e.target.value));
+      document.getElementById("searchInputMobile").addEventListener("input", (e) => handleSearchInput(e.target.value));
+
+      // Restablecer filtros
+      document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+        selectedCategory = "Todos";
+        handleSearchInput("");
+        renderCategoryFilters();
+        renderProducts();
+      });
+
+      // Eventos del carrito
+      document.getElementById("openCartBtn").addEventListener("click", openCart);
+      document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+      document.getElementById("cartBackdrop").addEventListener("click", closeCart);
+      document.getElementById("checkoutWhatsappBtn").addEventListener("click", checkoutCartWhatsapp);
+      document.getElementById("clearCartBtn").addEventListener("click", () => {
+        cart = [];
+        renderCart();
+        showToast("Carrito vaciado");
+      });
+
+      // Eventos del modal
+      document.getElementById("closeModalBtn").addEventListener("click", closeQuickView);
+      document.getElementById("quickViewModal").addEventListener("click", (e) => {
+        if (e.target.id === "quickViewModal") closeQuickView();
+      });
+      document.getElementById("modalAddToCartBtn").addEventListener("click", () => {
+        if (activeProductModal) {
+          addToCart(activeProductModal.id);
+          closeQuickView();
+        }
+      });
+
+      // Cerrar modales con tecla Escape
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeQuickView();
+          closeCart();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
